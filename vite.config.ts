@@ -23,8 +23,9 @@ export default defineConfig(({ mode }) => {
       },
       plugins: [react()],
       define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
+        // La clave Gemini NUNCA se expone al cliente (spec §1):
+        // el chat va por /api/chat (server proxy). API_KEY solo para dev local.
+        'process.env.API_KEY': JSON.stringify(env.API_KEY ?? ''),
       },
       resolve: {
         alias: {

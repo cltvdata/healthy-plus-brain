@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #0b0e14;
+  --bg-obsidian: #05070b;
+  --neuro-cyan: #00e5ff;
+  --bio-emerald: #00ff66;
+  --accent-orange: #ff9900;
+  --accent-magenta: #ff007a;
+  --bio-orange: #ff8a00;
+  --bio-green: #13ec5b;
+  --bio-purple: #b537f2;
+  --glass-noir: #121212;
+}
+
+html,
+body {
+  background: var(--bg-obsidian);
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+/* --- Animaciones usadas por la SPA (spec §3 / 60-30-10) --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fadeIn 0.45s ease-out both;
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(255, 138, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(255, 138, 0, 0.6);
+  }
+}
+.glow-border,
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+/* Utilidad de la SPA */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

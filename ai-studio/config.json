@@ -1,0 +1,20 @@
+{
+  "model": "gemini-2.5-flash",
+  "bioCoachChat": {
+    "temperature": 0.4,
+    "topP": 0.95,
+    "topK": 40,
+    "maxOutputTokens": 2048,
+    "tools": ["googleSearch"]
+  },
+  "foodVisionAnalysis": {
+    "temperature": 0.2,
+    "topP": 0.9,
+    "topK": 32,
+    "responseMimeType": "application/json"
+  },
+  "deepBiometricSummary": {
+    "temperature": 0.3,
+    "maxOutputTokens": 3000
+  }
+}

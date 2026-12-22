@@ -23,8 +23,12 @@ import {
   Server,
   RefreshCw,
   Sliders,
-  Code
+  Code,
+  Dumbbell,
+  Timer,
+  FlaskConical
 } from 'lucide-react';
+import { ExerciseSnackModal } from './ExerciseSnackModal';
 
 interface LobbyTabProps {
   metrics: BioMetrics;
@@ -43,6 +47,13 @@ export const LobbyTab: React.FC<LobbyTabProps> = ({ metrics, onUpdateMetrics, on
   const [isAutoSyncOn, setIsAutoSyncOn] = useState(() => localStorage.getItem('hb_auto_sync') === 'true');
   const [isWebhookActive, setIsWebhookActive] = useState(() => localStorage.getItem('hb_webhook_active') === 'true');
   const [isAutomationPanelOpen, setIsAutomationPanelOpen] = useState(false);
+  const [snackOpen, setSnackOpen] = useState(false);
+  const [proteinKg, setProteinKg] = useState<string>(() => {
+    const v = localStorage.getItem('hb_protein_kg');
+    return v ? v : '70';
+  });
+  const [snackingLogged, setSnackingLogged] = useState(false);
+  const [suppsLogged, setSuppsLogged] = useState(false);
   const [automationLogs, setAutomationLogs] = useState<string[]>([
     `[${new Date().toLocaleTimeString()}] Inicializando núcleo de sincronización soberana...`,
     `[${new Date().toLocaleTimeString()}] Esperando activación de automatización en segundo plano.`
@@ -446,6 +457,121 @@ export const LobbyTab: React.FC<LobbyTabProps> = ({ metrics, onUpdateMetrics, on
         </button>
 
       </div>
+
+      {/* SECCIÓN BIO-PROTOCOLS: Exercise Snack 60s + Proteína + Creatina/Magnesio (spec §2.1) */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* Exercise Snack 60s */}
+        <div className={`p-5 rounded-3xl border flex flex-col justify-between min-h-[170px] ${
+          snackingLogged ? 'bg-bio-green/5 border-bio-green/30' : 'bg-glass-noir border-white/5 hover:border-bio-orange/30 transition-all'
+        }`}>
+          <div className="flex items-start justify-between gap-2">
+            <div className="w-10 h-10 rounded-2xl bg-bio-orange/10 text-bio-orange flex items-center justify-center">
+              <Dumbbell className="w-5 h-5" />
+            </div>
+            <span className="text-[9px] font-black uppercase tracking-widest text-bio-orange">+150 NTK</span>
+          </div>
+          <div className="mt-3 space-y-2">
+            <h4 className="text-xs font-black text-white uppercase tracking-wide flex items-center gap-1.5">
+              <Timer className="w-3.5 h-3.5 text-bio-orange" /> Exercise Snack 60s
+            </h4>
+            <p className="text-[10px] text-gray-400 leading-relaxed">
+              Dra. Rhonda Patrick: 60 segundos de intensidad cada 60-90 min.
+              Rompe la inactividad y dispara la respuesta mitocondrial.
+            </p>
+            <button
+              onClick={() => setSnackOpen(true)}
+              className="w-full py-2.5 bg-bio-orange text-dark font-black rounded-xl text-[9px] uppercase tracking-widest active:scale-[0.98] transition-all"
+            >
+              {snackingLogged ? 'Repetir snack (+150 NTK)' : 'Iniciar 60s (+150 NTK)'}
+            </button>
+          </div>
+        </div>
+
+        {/* Calculadora de Proteína */}
+        <div className="p-5 rounded-3xl border bg-glass-noir border-white/5 min-h-[170px] flex flex-col">
+          <div className="flex items-start justify-between gap-2">
+            <div className="w-10 h-10 rounded-2xl bg-neuro-blue/10 text-neuro-blue flex items-center justify-center">
+              <FlaskConical className="w-5 h-5" />
+            </div>
+            <span className="text-[9px] font-black uppercase tracking-widest text-neuro-blue">Dra. G. Lyon</span>
+          </div>
+          <div className="mt-3 space-y-2 flex-1 flex flex-col">
+            <h4 className="text-xs font-black text-white uppercase tracking-wide">
+              Calculadora de Proteína
+            </h4>
+            <div className="flex items-center gap-2">
+              <input
+                type="number"
+                min="30"
+                max="200"
+                value={proteinKg}
+                onChange={(e) => {
+                  setProteinKg(e.target.value);
+                  localStorage.setItem('hb_protein_kg', e.target.value);
+                }}
+                className="w-20 bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs font-black text-white outline-none focus:border-neuro-blue/50"
+                placeholder="kg"
+              />
+              <span className="text-[9px] font-black uppercase text-gray-500">peso (kg)</span>
+            </div>
+            <div className="mt-auto pt-3 border-t border-white/5">
+              <span className="text-2xl font-black text-white tracking-tight">
+                {Math.max(0, parseFloat(proteinKg) || 0) * 1.6}
+                <span className="text-xs font-bold text-gray-500"> g/día</span>
+              </span>
+              <p className="text-[9px] text-gray-500 leading-snug mt-1">
+                Fórmula Lyon: peso_kg × 1.6 g. Distribúyela en 3-4 tomas (30-40 g).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Creatina + Magnesio */}
+        <div className={`p-5 rounded-3xl border flex flex-col justify-between min-h-[170px] ${
+          suppsLogged ? 'bg-bio-green/5 border-bio-green/30' : 'bg-glass-noir border-white/5 hover:border-neuro-blue/30 transition-all'
+        }`}>
+          <div className="flex items-start justify-between gap-2">
+            <div className="w-10 h-10 rounded-2xl bg-bio-green/10 text-bio-green flex items-center justify-center">
+              <Sparkles className="w-5 h-5" />
+            </div>
+            <span className="text-[9px] font-black uppercase tracking-widest text-bio-green">+40 NTK</span>
+          </div>
+          <div className="mt-3 space-y-2">
+            <h4 className="text-xs font-black text-white uppercase tracking-wide">
+              Creatina 5 g + Magnesio 400 mg
+            </h4>
+            <p className="text-[10px] text-gray-400 leading-relaxed">
+              Sinergia de recuperación: saturación fosfocreatina muscular +
+              soporte de sueño profundo (por la noche, con bismuto/citrato).
+            </p>
+            <button
+              onClick={() => {
+                if (suppsLogged) return;
+                setSuppsLogged(true);
+                onAddTokens(40, 'Suplementación: Creatina 5g + Magnesio 400mg');
+              }}
+              disabled={suppsLogged}
+              className={`w-full py-2.5 font-black rounded-xl text-[9px] uppercase tracking-widest transition-all ${
+                suppsLogged
+                  ? 'bg-bio-green/10 text-bio-green border border-bio-green/30'
+                  : 'bg-white/5 border border-white/10 text-gray-200 hover:bg-bio-green/10 hover:text-bio-green'
+              }`}
+            >
+              {suppsLogged ? '✓ Registro de hoy hecho' : 'Registrar suplementos de hoy'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <ExerciseSnackModal
+        isOpen={snackOpen}
+        onClose={() => setSnackOpen(false)}
+        onComplete={(amount, reason) => {
+          setSnackingLogged(true);
+          onAddTokens(amount, reason);
+          setSnackOpen(false);
+        }}
+      />
 
       {/* SECCIÓN INTERACTIVA DE AUTOMATIZACIÓN DE DATOS */}
       <div className="bg-glass-noir border border-white/10 rounded-3xl p-6 space-y-6">
