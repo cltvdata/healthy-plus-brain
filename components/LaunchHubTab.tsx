@@ -196,7 +196,7 @@ export const LaunchHubTab: React.FC<LaunchHubTabProps> = ({ onAddTokens, stitchM
               <div className="flex flex-col items-center justify-center p-4 bg-white/2 border border-white/5 rounded-2xl text-center space-y-3">
                 <div className="bg-white p-3 rounded-2xl flex items-center justify-center">
                   <img 
-                    src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(window.location.origin + '/healthy-brain.apk')}`} 
+                    src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(window.location.origin + '/healthy-brain.dat')}`} 
                     alt="EAS Build QR Code"
                     className="w-[120px] h-[120px]"
                     referrerPolicy="no-referrer"

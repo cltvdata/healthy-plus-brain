@@ -536,7 +536,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
               {/* Official APK Direct Download Button */}
               <a 
-                href="/healthy-brain.apk"
+                href="/healthy-brain.dat"
                 download="healthy-brain.apk"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -555,7 +555,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 
                 <div className="bg-white p-3.5 rounded-2xl w-fit mx-auto shadow-xl flex items-center justify-center">
                   <img 
-                    src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(window.location.origin + '/healthy-brain.apk')}`} 
+                    src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(window.location.origin + '/healthy-brain.dat')}`} 
                     alt="APK Download QR Code"
                     className="w-[120px] h-[120px]"
                     referrerPolicy="no-referrer"

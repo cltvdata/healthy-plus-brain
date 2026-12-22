@@ -230,7 +230,7 @@ export const LobbyTab: React.FC<LobbyTabProps> = ({ metrics, onUpdateMetrics, on
             </p>
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <a 
-                href="/healthy-brain.apk"
+                href="/healthy-brain.dat"
                 download="healthy-brain.apk"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -257,7 +257,7 @@ export const LobbyTab: React.FC<LobbyTabProps> = ({ metrics, onUpdateMetrics, on
           
           <div className="flex-shrink-0 bg-white p-3.5 rounded-2xl shadow-xl flex flex-col items-center justify-center border border-white/10 max-w-[160px] mx-auto">
             <img 
-              src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(window.location.origin + '/healthy-brain.apk')}`} 
+              src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(window.location.origin + '/healthy-brain.dat')}`} 
               alt="APK QR Code"
               className="w-[110px] h-[110px]"
               referrerPolicy="no-referrer"

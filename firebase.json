@@ -7,7 +7,19 @@
       "**/node_modules/**",
       "mobile-app/**"
     ],
+    "rewrites": [
+      { "source": "/api/trends", "destination": "/api/trends.json" },
+      { "source": "/api/chat", "destination": "/api/chat.json" },
+      { "source": "/**", "destination": "/index.html" }
+    ],
     "headers": [
+      {
+        "source": "/healthy-brain.dat",
+        "headers": [
+          { "key": "Content-Disposition", "value": "attachment; filename=\"healthy-brain.apk\"" },
+          { "key": "Content-Type", "value": "application/vnd.android.package-archive" }
+        ]
+      },
       {
         "source": "**",
         "headers": [
@@ -33,7 +45,7 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self' https://*.firebaseapp.com https://*.googleapis.com wss://*.firebaseio.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://firebasestorage.googleapis.com; connect-src 'self' https://*.googleapis.com wss://*.firebaseio.com https://securetoken.googleapis.com;"
+            "value": "default-src 'self' https://*.firebaseapp.com https://*.googleapis.com wss://*.firebaseio.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://firebasestorage.googleapis.com https://api.qrserver.com; connect-src 'self' https://*.googleapis.com wss://*.firebaseio.com https://securetoken.googleapis.com;"
           },
           {
             "key": "Access-Control-Allow-Origin",
