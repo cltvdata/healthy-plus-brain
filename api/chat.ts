@@ -62,7 +62,7 @@ export default async function chat(req: any, res: any) {
     const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: prompt,
       config: {
         // Parámetros espejo de ai-studio/config.json (bioCoachChat)
