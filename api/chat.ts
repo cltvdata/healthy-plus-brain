@@ -1,9 +1,14 @@
 /**
  * HEALTHY + BRAIN — Vercel Serverless Function: POST /api/chat
  * ----------------------------------------------------------------
- * Proxy seguro a Gemini 2.5 Flash (spec §1: "Nunca expongas una
+ * Proxy seguro a Gemini 3.5 Flash-Lite (spec §1: "Nunca expongas una
  * GEMINI_API_KEY en el cliente"). La clave vive SOLO en el
  * environment de Vercel (Vercel → Settings → Environment).
+ *
+ * Grounding con Google Search: la cuota gratuita de esta clave es 0
+ * para `googleSearch` (429 RESOURCE_EXHAUSTED). Por eso va desactivado
+ * por defecto; se activa con GEMINI_GOOGLE_SEARCH=1 si se habilita
+ * facturación en el proyecto de Google AI Studio.
  *
  * Si no hay clave, responde { local: true } y el cliente cae al
  * Motor Local Científico (espejo de ai-studio/).
@@ -61,6 +66,9 @@ export default async function chat(req: any, res: any) {
   try {
     const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI({ apiKey });
+    // Google Search grounding tiene cuota 0 en el plan gratuito de esta
+    // clave (429). Solo se activa si se pide explícitamente.
+    const useSearch = process.env.GEMINI_GOOGLE_SEARCH === '1';
     const response = await ai.models.generateContent({
       model: 'gemini-3.5-flash-lite',
       contents: prompt,
@@ -71,7 +79,7 @@ export default async function chat(req: any, res: any) {
         topP: 0.95,
         topK: 40,
         maxOutputTokens: 2048,
-        tools: [{ googleSearch: {} }],
+        ...(useSearch ? { tools: [{ googleSearch: {} }] } : {}),
       },
     });
     res.status(200).json({

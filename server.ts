@@ -88,8 +88,9 @@ async function startServer(): Promise<void> {
     try {
       const { GoogleGenAI } = await import('@google/genai');
       const ai = new GoogleGenAI({ apiKey });
+      const useSearch = process.env.GEMINI_GOOGLE_SEARCH === '1';
       const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.5-flash-lite',
         contents: prompt,
         config: {
           // Parámetros espejo de ai-studio/config.json (bioCoachChat)
@@ -98,7 +99,7 @@ async function startServer(): Promise<void> {
           topP: 0.95,
           topK: 40,
           maxOutputTokens: 2048,
-          tools: [{ googleSearch: {} }],
+          ...(useSearch ? { tools: [{ googleSearch: {} }] } : {}),
         },
       });
       res.json({
