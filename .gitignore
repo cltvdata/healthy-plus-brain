@@ -21,3 +21,6 @@ notebooklm.google.com_cookies.txt
 
 # secretos locales
 serviceAccount.json
+
+.vercel
+.env*

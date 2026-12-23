@@ -9,12 +9,12 @@
 
 | Entorno | URL | Estado |
 |---|---|---|
-| **Firebase Hosting (PRODUCCIÓN)** | `https://healthy-brain-id.web.app` | ✅ **EN VIVO y verificado** |
-| Vercel | `https://healthy-brain.vercel.app` | ⚠️ CódIGO VIEJO — la cuenta `cltvdata-2809` está RESTRINGIDA por Vercel (`limited:true`: no crea proyectos, no deploya, no lista proyectos) |
-| Cloud Run (AI Studio) | `https://ais-dev-5nojwrqi4oxavhsuuii6iq-100403363829.us-west2.run.app` | 🔒 Detrás de "Cookie check" + login de Google (applet-auth de AI Studio) |
+| **Vercel (PRODUCCIÓN CANÓNICA, cuenta nueva)** | `https://healthy-brain-seven.vercel.app` | ✅ **EN VIVO** (cuenta `healthyplusbrain-7914`, team `fs-go-d`, proyecto `healthy-brain`. Alias de equipo `healthy-brain-fs-go-d.vercel.app` está protegido por Vercel Authentication) |
+| Vercel (respaldo estático) | `https://healthy-brain-site.vercel.app` | ✅ vivo (deploy 22-dic, solo-estático; usar el canónico de arriba) |
+| **Firebase Hosting (respaldo)** | `https://healthy-brain-id.web.app` | ✅ **EN VIVO** — ⚠️ owner sigue siendo `c.l.t.v.data@gmail.com` (ACCION USUARIO: invitar a `healthyplusbrain@gmail.com` como Owner en Firebase Console → Members) |
+| Vercel (cuenta antigua) | `https://healthy-brain.vercel.app` | ⚠️ CódIGO VIEJO — cuenta `cltvdata-2809` RESTRINGIDA; obsoletos |
 | Local (dev) | `http://localhost:3000` | ✅ `npm start` (server Express 5) |
-| Local (estático) | `dist/` | ✅ Build lista |
-| GitHub | `https://github.com/cltvdata/healthy-plus-brain` | ✅ `master` = `main` = `bb31dd9` (renombrado desde `healthy-brain`) |
+| GitHub | `https://github.com/cltvdata/healthy-plus-brain` | ✅ `master` = `main` = `bf78790` — ⚠️ invitación a `healthyplusbrain-pixel` (write) **PENDIENTE DE ACEPTAR** (ACCION USUARIO: github.com → notificaciones → Accept) |
 
 ### Verificación en vivo (22-dic-2026, Firebase)
 - `GET /` → 200, `#root` presente, título "HEALTHY + BRAIN — Soberanía Biológica & Longevidad"
