@@ -196,14 +196,14 @@ _Creado para preservar continuidad. Si algo aquí queda desactualizado, actualiz
 
 ---
 
-## 9. MIGRACIÓN A `healthyplusbrain@gmail.com` — ESTADO 22-DIC-2026 (noche)
+## 9. MIGRACIÓN A `healthyplusbrain@gmail.com` — ESTADO 22-DIC-2026 (noche; GitHub actualizado 28-dic-2026)
 
 Verificado en vivo desde el PC:
 
 | Pieza | Estado | Detalle |
 |---|---|---|
 | **Vercel** | OK MIGRADO | Cuenta `healthyplusbrain-7914`, team `fs-go-d` (Hobby), proyecto `healthy-brain` (`prj_IziUinuxIzMtKWPzbdQ1Z7ubvQQk`). Producción: `https://healthy-brain-seven.vercel.app` (alias `https://healthy-brain-fs-go-d.vercel.app`). Verificado HTTP 200 en `/`, `/api/trends` 200 JSON, `/api/chat` 501 con fallback local (`GEMINI_API_KEY` sin configurar en Vercel). Repo local enlazado (`.vercel/project.json` apunta al proyecto nuevo). |
-| **GitHub** | PENDIENTE DE ACEPTAR INVITACIÓN | Repo sigue en `cltvdata/healthy-plus-brain`. Invitación enviada a `healthyplusbrain-pixel` con permiso `write` (id 353299264). El PAT fine-grained nuevo es solo lectura (no acepta invitaciones ni crea repos). Token OAuth de `cltvdata` (Credential Manager, scope `repo`) puede invitar pero la transferencia devolvió 404. **Acción del usuario:** entrar a github.com como `healthyplusbrain-pixel` y aceptar la invitación; y crear PAT con Contents read/write. |
+| **GitHub** | OK — INVITACIÓN ACEPTADA (28-dic-2026); falta ampliar PAT local | `healthyplusbrain-pixel` aceptó la invitación como Collaborator con `write` (`permissions.push=true` vía API; sin rulesets en `main`/`master`). Los 6 commits pendientes (`046b0fa..67723de`) ya están en `cltvdata/healthy-plus-brain` (`main` y `master`), empujados el 28-dic con la credencial OAuth de `cltvdata` (aún guardada en Credential Manager); remoto local `cltvdata` agregado. El PAT fine-grained guardado para `healthyplusbrain-pixel` sigue siendo solo lectura (`403 Resource not accessible by personal access token` al crear refs): para empujar como `healthyplusbrain-pixel` hay que editar ese token en github.com/settings/personal-access-tokens → Repository access: incluir `cltvdata/healthy-plus-brain` → Contents: Read and write (o hacer login OAuth con GCM). |
 | **Firebase** | FALTA OWNER | Proyecto `healthy-brain-id` sigue con owner `c.l.t.v.data@gmail.com`. `serviceAccount.json` local (firebase-adminsdk-fbsvc, gitignored) sirve para `firebase deploy` pero no tiene permiso IAM (403). Refresh tokens de firebase-tools/gcloud piden reautenticación (`rapt_required`). **Acción del usuario:** en Firebase Console / Cloud IAM agregar `healthyplusbrain@gmail.com` como Owner. |
 | **Código** | OK | `api/trends.ts` con data inline (Vercel ESM no resolvía `../data/trends`) y campo `series`. `.vercelignore` excluye `serviceAccount.json`, `.env`, `.env.*`. Commits `31f8014`, `c0903b2` en `main` y `master`. |
 | **Video** | OK sin bloqueo | Cron `fsgod-daily-video-12h` OK, próximo run 2026-12-23 03:15. AGM/Resonante sin actividad desde 20-dic (`AMG2_P2_CON_HERO_FINAL.mp4`, 282.4 MB). |
